@@ -1,0 +1,5 @@
+.env
+data/
+logs/
+__pycashe__/
+*.рус
