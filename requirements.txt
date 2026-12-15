@@ -1,0 +1,13 @@
+# Рантайм-зависимости (ядро сервиса)
+aiogram>=3.7,<4
+apscheduler>=3.10,<4
+httpx>=0.27,<1
+SQLAlchemy>=2.0,<3
+aiosqlite>=0.20,<1
+pydantic>=2.7,<3
+pydantic-settings>=2.3,<3
+
+# Fallback-браузер (по итогам этапа 0 прямой HTTP работает стабильно,
+# поэтому Playwright устанавливать не обязательно; раскомментируйте при
+# переходе на fallback):
+# playwright>=1.45

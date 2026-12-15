@@ -1,0 +1,12 @@
+services:
+  rw-monitor:
+    build: .
+    container_name: rw-monitor
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: ${TZ:-Europe/Minsk}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
