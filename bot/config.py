@@ -36,7 +36,13 @@ class Settings(BaseSettings):
     @field_validator("allowed_user_ids", mode="before")
     @classmethod
     def _parse_allowed_ids(cls, value: object) -> object:
-        """ALLOWED_USER_IDS задаётся строкой через запятую, напр. '123,456'."""
+        """ALLOWED_USER_IDS задаётся строкой через запятую, напр. '123,456'.
+
+        Одиночный id тоже допустим: как '123', так и целое число 123
+        (pydantic-settings JSON-декодирует строку из одного числа в int).
+        """
+        if isinstance(value, int):
+            return [value]
         if isinstance(value, str):
             return [int(part) for part in value.split(",") if part.strip()]
         return value
